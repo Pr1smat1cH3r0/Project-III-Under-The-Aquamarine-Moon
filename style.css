@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+
+  background: linear-gradient(
+    180deg,
+    #07132d 0%,
+    #102c49 55%,
+    #167c86 100%
+  );
+
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e6fffa;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+}
+
+.birthday-container {
+  width: 100%;
+  max-width: 1050px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 45px);
+  font-weight: normal;
+  color: #b6fff1;
+
+  text-shadow: 0 0 22px #65eadb99;
+
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #c4e9e7;
+  margin-bottom: 25px;
+}
+
+#canvas-container {
+  width: 100%;
+  overflow: hidden;
+
+  border: 2px solid #7de6d4;
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 25px #4fe9d755,
+    0 0 60px #2cb6b633;
+
+  background: #07132d;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.instructions {
+  color: #d1f5eb;
+  font-size: 15px;
+  margin-top: 20px;
+  letter-spacing: 0.4px;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>The Aquamarine Beach House</title>
+
+  <link rel="stylesheet" href="beach-house.css">
+  <script src="beach-house.js" defer></script>
+</head>
+
+<body>
+  <main class="game-wrap">
+
+    <header>
+      <h1>The Aquamarine Beach House</h1>
+      <p>
+        A little adventure before your birthday surprise.
+      </p>
+    </header>
+
+    <!-- Room name, item counter, and timer -->
+    <div class="hud">
+      <span id="roomName">Main Room</span>
+      <span id="counter">0 / 6 items</span>
+      <span id="timer">02:00</span>
+    </div>
+
+    <!-- Pixel-art game canvas -->
+    <canvas
+      id="game"
+      width="384"
+      height="256"
+      aria-label="Pixel-art beach house mini-game">
+    </canvas>
+
+    <!-- Collectible checklist -->
+    <div
+      id="inventory"
+      class="inventory">
+    </div>
+
+    <!-- General gameplay instructions -->
+    <p id="notice">
+      Move with WASD or the arrow keys.
+      Press E or click nearby objects to investigate.
+    </p>
+
+    <!-- Optional mobile controls -->
+    <div class="controls">
+      <button data-move="up">▲</button>
+
+      <div>
+        <button data-move="left">◀</button>
+        <button id="touchInteract">E / Search</button>
+        <button data-move="right">▶</button>
+      </div>
+
+      <button data-move="down">▼</button>
+    </div>
+
+    <button id="restart" class="restart">
+      Restart Mini-Game
+    </button>
+
+  </main>
+
+  <!-- Translucent discovery and event screen -->
+  <div class="overlay" id="overlay">
+
+    <div class="dialog">
+
+      <div
+        id="discoveryIcon"
+        class="discovery-icon">
+      </div>
+
+      <h2 id="dialogTitle">
+        A Secret Surprise
+      </h2>
+
+      <p id="dialogText">
+        FIND ALL ITEMS WITHIN THIS TIME LIMIT
+        TO REVEAL A SURPRISE.
+      </p>
+
+      <p id="dialogSubtext">
+        You have exactly two minutes.
+      </p>
+
+      <button id="dialogButton">
+        Begin the Search
+      </button>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+:root {
+  --sea: #278f97;
+  --aqua: #7bd5c8;
+  --sand: #efd8b0;
+  --ink: #254c56;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==================================
+   PAGE BACKGROUND
+================================== */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Verdana, sans-serif;
+  color: var(--ink);
+
+  background: linear-gradient(
+    180deg,
+    #c7efe5 0%,
+    #80cfc7 48%,
+    #ecd9b8 100%
+  );
+}
+
+.game-wrap {
+  width: min(98vw, 1050px);
+  margin: 20px auto;
+  text-align: center;
+}
+
+h1 {
+  margin: 10px 0;
+
+  font-size: clamp(24px, 4vw, 38px);
+  color: #246d77;
+}
+
+header p {
+  color: #416d6b;
+  margin: 0 0 20px;
+}
+
+/* ==================================
+   GAME HUD
+================================== */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  background: #f8efda;
+
+  border: 3px solid #68bdb2;
+  border-bottom: none;
+
+  border-radius: 12px 12px 0 0;
+
+  font-weight: bold;
+}
+
+#timer {
+  color: #277b80;
+  font-variant-numeric: tabular-nums;
+}
+
+#timer.danger {
+  color: #cf4b48;
+}
+
+/* ==================================
+   PIXEL-ART CANVAS
+================================== */
+
+canvas {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  background: #d8b58d;
+
+  border: 3px solid #68bdb2;
+
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* ==================================
+   ITEM INVENTORY
+================================== */
+
+.inventory {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 15px 0;
+}
+
+.slot {
+  min-width: 115px;
+  padding: 10px;
+
+  background: #f6ead3;
+  border: 2px solid #97bcb2;
+  border-radius: 6px;
+
+  font-size: 13px;
+}
+
+.slot.found {
+  background: #d1f1dd;
+  border-color: #4caa82;
+}
+
+/* ==================================
+   GAME INSTRUCTIONS
+================================== */
+
+#notice {
+  min-height: 45px;
+
+  padding: 5px 12px;
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==================================
+   BUTTONS
+================================== */
+
+button {
+  cursor: pointer;
+
+  border: 2px solid #3f9995;
+  border-radius: 6px;
+
+  background: #278f97;
+  color: white;
+
+  padding: 11px 16px;
+
+  font-weight: bold;
+}
+
+button:hover {
+  background: #176b76;
+}
+
+.restart {
+  margin: 10px 0 20px;
+}
+
+/* ==================================
+   MOBILE CONTROLS
+================================== */
+
+.controls {
+  display: none;
+  gap: 5px;
+
+  justify-items: center;
+  margin: 12px auto;
+}
+
+.controls > div {
+  display: flex;
+  gap: 5px;
+}
+
+/* ==================================
+   TRANSLUCENT OVERLAY
+================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  /* Game remains visible behind popup */
+  background: rgba(12, 32, 45, 0.40);
+
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* ==================================
+   DISCOVERY MESSAGE
+================================== */
+
+.dialog {
+  width: min(100%, 490px);
+
+  padding: 28px;
+
+  background: rgba(16, 45, 55, 0.86);
+
+  border: 3px solid rgba(157, 244, 222, 0.85);
+  border-radius: 14px;
+
+  color: #f2fffa;
+
+  text-align: center;
+
+  box-shadow:
+    0 0 35px rgba(10, 35, 40, 0.3);
+}
+
+.dialog h2 {
+  margin: 12px 0;
+
+  font-size: clamp(20px, 4vw, 29px);
+  line-height: 1.3;
+
+  color: #e5ffef;
+}
+
+.dialog p {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+#dialogSubtext {
+  color: #c3e4dc;
+  font-size: 14px;
+}
+
+/* ==================================
+   DISCOVERED ITEM IMAGE
+================================== */
+
+.discovery-icon {
+  font-size: 60px;
+  line-height: 1.2;
+}
+
+.discovery-icon:empty {
+  display: none;
+}
+
+#dialogButton {
+  margin-top: 12px;
+
+  background: #64bdb0;
+  border-color: #c7f5e9;
+
+  color: #103941;
+}
+
+#dialogButton:hover {
+  background: #a5e5d7;
+}
+
+/* ==================================
+   SMALL SCREEN SUPPORT
+================================== */
+
+@media (max-width: 640px), (pointer: coarse) {
+  .controls {
+    display: grid;
+  }
+
+  .controls button {
+    min-width: 62px;
+    touch-action: none;
+  }
+}
